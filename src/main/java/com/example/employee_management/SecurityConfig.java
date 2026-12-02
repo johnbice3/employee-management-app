@@ -22,6 +22,7 @@ public class SecurityConfig {
         http.
             authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/users").permitAll()
+                .requestMatchers("/admin/**").hasRole("COMPANY_ADMIN")
                 .anyRequest().authenticated()
             )
             .authenticationProvider(daoAuthenticationProvider)
